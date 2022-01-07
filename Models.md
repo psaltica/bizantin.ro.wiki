@@ -49,14 +49,21 @@ The `Composition` model represents an abstract musical text or score. It does no
 * `title` - the composition title in the native language `lang`
 * `title_translations` - alternative title translations in various languages
 * `author` - a reference to an [`Author`](#Author) entity who composed the musical text
-* `original` - a reference to another `Composition` entity which was the basis for the current `Composition` (see [Contributions](#contributions) below)
-* `contribution` - the type of contribution that the `author` brought to the `original` through the current `Composition` (see [Contributions](#contributions) below)
+* `original` - a reference to another `Composition` entity which was the basis for the current `Composition` (see [Contribution](#contribution-types) below)
+* `contribution` - the type of contribution that the `author` brought to the `original` through the current `Composition` (see [Contribution types](#contribution-types) below)
 * `date` - the date of the composition
 * `date_accuracy` - the degree to which the `date` is known (see [Dates in the models](#dates-in-the-models))
 * `mode` - the melodic mode of the composition according to the 8 byzantine modes (see [Byzantine modes](#byzantine-modes))
 * `notes` - free text describing additional aspects of the composition
 
-### Contributions
-`TODO`
+### Contribution types
+Many of the compositions are not in fact original compositions but rather translations or modifications of previous works. To be able to track these contributions, the `original` and `contribution` fields are introduced.
+
+The `contribution` field allows three values, representing one of the following contribution types:
+* `C` for original works where the author **c**omposed the composition,
+* `T` for translation contributions where the author **t**ranslated an existent composition, and
+* `P` for any other kind of modification and **p**rocessing contributions done by the author on an existent composition, resulting in a new musical text.
+
+In case of `T` and `P` contribution types, the `original` field refers to the existing musical text which formed the basis of the contribution. In some cases, the original text is not available, thus the `original` field might be empty.
 
 ## `Author`
