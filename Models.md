@@ -41,6 +41,9 @@ Each composition is assigned one or more of the 8 byzantine modes. the `mode` nu
 
 In practice, certain compositions might use more than one mode, in which case the values can be combined. For example a `mode` value of `0b10110001` would be assigned to a composition who uses the 1st, 5th, 6th and 8th modes.
 
+# Models
+## `Author`
+
 ## `Composition`
 The `Composition` model represents an abstract musical text or score. It does not represent the physically or digitally published score, but rather the existence of a certain musical composition by a certain author with certain particularities. The following attributes are defining a `Composition` entity:
 
@@ -54,6 +57,7 @@ The `Composition` model represents an abstract musical text or score. It does no
 * `date` - the date of the composition
 * `date_accuracy` - the degree to which the `date` is known (see [Dates in the models](#dates-in-the-models))
 * `mode` - the melodic mode of the composition according to the 8 byzantine modes (see [Byzantine modes](#byzantine-modes))
+* `category` - a reference to a [`Category`](#category) which helps classify the composition in certain categories
 * `notes` - free text describing additional aspects of the composition
 
 ### Contribution types
@@ -66,4 +70,4 @@ The `contribution` field allows three values, representing one of the following 
 
 In case of `T` and `P` contribution types, the `original` field refers to the existing musical text which formed the basis of the contribution. In some cases, the original text is not available, thus the `original` field might be empty.
 
-## `Author`
+## `Category`
