@@ -1,7 +1,17 @@
 The following models are used in the `psaltica.sqlite3` database.
 
 ## Dates in the models
-`TODO`
+Some models have a `date` field in order to date and chronologically sort entities. For recent entries (e.g. compositions in the 20th century, recent publications) it is fairly easy to attribute accurate dates. Nevertheless, some entries (especially old compositions) might prove challenging to precisely date. For this reason, the `date_accuracy` numerical field is introduced. It can take one of the following five values:
+
+| `date_accuracy` | Accuracy | Description |
+|--|--|--|
+| `0` | Day | The `date` field is accurate up to and including the day component. This is the best case scenario. |
+| `1` | Month | The `date` field is accurate up to and including the month component. |
+| `2` | Year | The `date` field is accurate up to and including the year component. |
+| `3` | Decade | The `date` field is accurate up to and including the decade (e.g. any year value from 1980 to 1989 will represent the 80's with this `date_accuracy`). |
+| `4` | Century | The `date` field is accurate up to and including the century (e.g. any year from 1701 to 1800 will represent the 18th century with this `date_accuracy`). |
+
+To be valid, a `date` value must always be accompanied by a `date_accuracy` value. Never read `date` values is isolation since they might be very misleading.
 
 ## Modes
 `TODO`
