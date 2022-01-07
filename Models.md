@@ -43,6 +43,13 @@ In practice, certain compositions might use more than one mode, in which case th
 
 # Models
 ## `Author`
+The `Author` model represents either an individual or a group, to which works are attributed through various other models. The following fields are defined for an `Author` entity:
+
+* `id`
+* `lang` - the native languages of the `name` of the entry
+* `name` - the author name in the native language `lang`
+* `name_translations` - alternative name translations in various languages
+* `members` - a list of members which are also of type `Author`
 
 ## `Composition`
 The `Composition` model represents an abstract musical text or score. It does not represent the physically or digitally published score, but rather the existence of a certain musical composition by a certain author with certain particularities. The following attributes are defining a `Composition` entity:
