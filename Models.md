@@ -27,7 +27,7 @@ The `Composition` model represents an abstract musical text or score. It does no
 * `original` - a reference to another `Composition` entity which was the basis for the current `Composition` (see [Contributions](#contributions) below)
 * `contribution` - the type of contribution that the `author` brought to the `original` through the current `Composition` (see [Contributions](#contributions) below)
 * `date` - the date of the composition
-* `date_accuracy` - the degree to which the `date` is known (see [Dates in the model](#dates-in-the-model))
+* `date_accuracy` - the degree to which the `date` is known (see [Dates in the models](#dates-in-the-models))
 * `mode` - the melodic mode of the composition according to the 8 byzantine modes (see [Modes](#modes))
 * `notes` - free text describing additional aspects of the composition
 
