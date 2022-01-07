@@ -13,6 +13,18 @@ Some models have a `date` field in order to date and chronologically sort entiti
 
 To be valid, a `date` value must always be accompanied by a `date_accuracy` value. Never read `date` values is isolation since they might be very misleading.
 
+### Examples of dates
+For completion, here are a few examples:
+
+| `date` | `date_accuracy` | Actual date of the entry |
+|--|--|--|
+| `2021-10-03` | `1` | November, 2021 |
+| `2021-10-15` | `1` | November, 2021 |
+| `1987-01-06` | `0` | 6th of January, 1987 |
+| `1400-01-01` | `4` | 14th century |
+| `1745-01-01` | `3` | 1740's (i.e. from 1740 to 1749) |
+| `1745-01-01` | `2` | year 1745 |
+
 ## Modes
 `TODO`
 
