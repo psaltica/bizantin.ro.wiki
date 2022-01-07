@@ -22,5 +22,6 @@ The `Composition` model represents an abstract musical text or score. It does no
 * `notes` - free text describing additional aspects of the composition
 
 ### Contributions
+`TODO`
 
 ## `Author`
