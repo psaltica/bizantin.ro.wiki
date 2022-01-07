@@ -25,8 +25,21 @@ For completion, here are a few examples:
 | `1745-01-01` | `3` | 1740's (i.e. from 1740 to 1749) |
 | `1745-01-01` | `2` | year 1745 |
 
-## Modes
-`TODO`
+## Byzantine modes
+Each composition is assigned one or more of the 8 byzantine modes. the `mode` numerical field is used for this purpose and it functions as a bit field over an 8-bit value. Each of the 8 bits represents one of the 8 modes, in the following way:
+
+| `mode` | Byzantine mode |
+|--|--|
+| `0b00000001` | 1st mode |
+| `0b00000010` | 2nd mode |
+| `0b00000100` | 3rd mode |
+| `0b00001000` | 4th mode |
+| `0b00010000` | 5th or plagal of the 1st mode |
+| `0b00100000` | 6th or plagal of the 2nd mode |
+| `0b01000000` | 7th or plagal of the 3rd mode |
+| `0b10000000` | 8th or plagal of the 4th mode |
+
+In practice, certain compositions might use more than one mode, in which case the values can be combined. For example a `mode` value of `0b10110001` would be assigned to a composition who uses the 1st, 5th, 6th and 8th modes.
 
 ## `Composition`
 The `Composition` model represents an abstract musical text or score. It does not represent the physically or digitally published score, but rather the existence of a certain musical composition by a certain author with certain particularities. The following attributes are defining a `Composition` entity:
@@ -40,7 +53,7 @@ The `Composition` model represents an abstract musical text or score. It does no
 * `contribution` - the type of contribution that the `author` brought to the `original` through the current `Composition` (see [Contributions](#contributions) below)
 * `date` - the date of the composition
 * `date_accuracy` - the degree to which the `date` is known (see [Dates in the models](#dates-in-the-models))
-* `mode` - the melodic mode of the composition according to the 8 byzantine modes (see [Modes](#modes))
+* `mode` - the melodic mode of the composition according to the 8 byzantine modes (see [Byzantine modes](#byzantine-modes))
 * `notes` - free text describing additional aspects of the composition
 
 ### Contributions
